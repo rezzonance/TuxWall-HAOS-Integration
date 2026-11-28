@@ -8,11 +8,31 @@ DOMAIN: Final = "tuxwall"
 DEFAULT_SCAN_INTERVAL: Final = 30
 
 CONF_TOTP_CODE: Final = "totp_code"
+# HTTPS (TuxWall 3.3.6+ serves the dashboard over https with the router's
+# own CA): a CA file readable by Home Assistant (e.g. /config/tuxwall-ca.crt),
+# or verify_ssl off as a last resort.
+CONF_VERIFY_SSL: Final = "verify_ssl"
+CONF_CA_CERT: Final = "ca_cert"
 # Own constant: CONF_SCAN_INTERVAL was deprecated in HA 2024.10 and may be
 # removed on current versions - never import it from homeassistant.const.
 CONF_SCAN_INTERVAL: Final = "scan_interval"
 
 EVENT_TYPE: Final = "tuxwall_event"
+# device monitoring (TuxWall 3.3.7+): one event per new finding / new device
+EVENT_DEVICE_FINDING: Final = "tuxwall_device_finding"
+EVENT_NEW_DEVICE: Final = "tuxwall_new_device"
+
+# TuxWall after 3.3.6: one compact payload per poll; older routers answer 404 and
+# the per-page endpoints are polled instead (the summary is retried hourly)
+INTEGRATION_SUMMARY_PATH: Final = "/api/integration/summary"
+SUMMARY_RETRY_SECONDS: Final = 3600
+
+# latest version when the router does not report one: the apt repository
+# index, fetched by Home Assistant at most every 6 h
+APT_PACKAGES_URL: Final = "https://rezzonance.github.io/tuxwall/dists/stable/main/binary-all/Packages"
+APT_CHECK_SECONDS: Final = 6 * 3600
+RELEASE_URL: Final = "https://github.com/rezzonance/tuxwall/releases/tag/v{version}"
+RELEASES_URL: Final = "https://github.com/rezzonance/tuxwall/releases"
 
 ATTR_DOWN_SERVICES: Final = "down_services"
 ATTR_IFNAME: Final = "ifname"
